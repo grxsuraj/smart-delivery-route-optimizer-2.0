@@ -4,3 +4,5 @@ package-lock.json
 cpp/dijkstra
 cpp/dijkstra.exe
 .vscode/
+
+.env

@@ -1,14 +1,1 @@
-{
-    "name": "smart-delivery-route-optimizer",
-    "version": "1.0.0",
-    "description": "Delivery route optimizer with C++ Dijkstra engine, Express API, SQL, and n8n automation",
-    "main": "server.js",
-    "scripts": {
-        "start": "node server.js"
-    },
-    "dependencies": {
-        "express": "^4.19.2",
-        "better-sqlite3": "^11.3.0",
-        "axios": "^1.7.7"
-    }
-}
+{"name":"smart-delivery-route-optimizer","version":"3.0.0","private":true,"main":"server.js","scripts":{"start":"node server.js","test":"node --test"},"dependencies":{"express":"^4.21.2","mssql":"^11.0.1","dotenv":"^16.4.7"}}

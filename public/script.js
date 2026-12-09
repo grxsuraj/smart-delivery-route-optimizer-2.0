@@ -65,24 +65,32 @@ async function checkRoute() {
     const data = await res.json();
 
     if (data.error) {
-      resultDiv.innerHTML = `<span class="risk">${data.error}</span>`;
+      resultDiv.textContent = data.error;
+      drawGraph([]);
       return;
     }
 
     currentPathNames = data.path;
     drawGraph(currentPathNames);
 
-    const delayClass = data.delay_risk ? 'risk' : 'safe';
-    resultDiv.innerHTML = `
-      <b>Route:</b> ${data.path.join(' → ')}<br>
-      <b>Total Time:</b> ${data.total_time_min} min<br>
-      <b>Predicted Delay:</b> <span class="${delayClass}">${data.predicted_delay_min} min</span><br>
-      ${data.delay_risk ? `<b>Alert:</b> ${data.alert_status}` : ''}<br>
-      <small>Engine: ${data.engine}</small>
-    `;
+    resultDiv.textContent = 'Route: ' + data.path.join(' → ') + ' | Total distance: ' + data.distance_km + ' km';
+    await loadHistory();
   } catch (err) {
     resultDiv.innerHTML = `<span class="risk">Error contacting server</span>`;
   }
 }
 
-loadCities();
+async function loadHistory() {
+  const res = await fetch('/api/deliveries');
+  if (!res.ok) throw new Error('History unavailable');
+  const history = document.getElementById('history');
+  history.replaceChildren();
+  for (const row of await res.json()) {
+    const item = document.createElement('li');
+    item.textContent = row.route_path + ' — ' + row.distance_km + ' km';
+    history.appendChild(item);
+  }
+}
+loadCities().then(loadHistory).catch(() => {
+  document.getElementById('result').textContent = 'Unable to load data. Check the server.';
+});
