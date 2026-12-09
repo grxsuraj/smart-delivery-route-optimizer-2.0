@@ -1,22 +1,13 @@
-// server.js
-// Entry point. Creates the Express app, serves the frontend, and mounts the API routes.
-
 const express = require("express");
 const path = require("path");
-const apiRoutes = require("./routes/api");
-
+const db = require("./db");
 const app = express();
-const PORT = 5000;
-
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
-
-app.use("/api", apiRoutes);
-
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"));
+app.use("/api", require("./routes/api"));
+app.use((err, req, res, next) => {
+  console.error(err.message);
+  res.status(500).json({ error: "Server error. Please try again." });
 });
-
-app.listen(PORT, () => {
-    console.log(`Server running on http://127.0.0.1:${PORT}`);
-});
+db.connect().then(() => app.listen(5000, () => console.log("http://localhost:5000")))
+  .catch(err => { console.error("Database connection failed:", err.message); process.exitCode = 1; });
