@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-label="Example directed graph: Hyderabad to Delhi via Nagpur is 1390 km, versus 2110 km via Pune and Mumbai">
+<rect width="880" height="390" rx="18" fill="#101c30"/>
+<g font-family="Arial,sans-serif"><text x="30" y="40" font-size="22" font-weight="bold" fill="#f1f5f9">Shortest path • Hyderabad to Delhi</text><text x="30" y="66" font-size="14" fill="#a3b9cf">Illustrative subgraph from the project's sample SQL data · distances in km</text></g>
+<defs><marker id="g" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#34d399"/></marker><marker id="m" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#64748b"/></marker></defs>
+<g fill="none" stroke="#64748b" stroke-width="3" marker-end="url(#m)"><path d="M150 211L280 271"/><path d="M368 287L505 287"/><path d="M599 269L732 208"/></g>
+<g fill="none" stroke="#34d399" stroke-width="4" marker-end="url(#g)"><path d="M150 176L382 132"/><path d="M478 132L732 176"/></g>
+<g font-family="Arial,sans-serif" text-anchor="middle" font-size="15" fill="#cbd5e1"><text x="220" y="259">560</text><text x="438" y="275">150</text><text x="666" y="259">1,400</text><text x="266" y="139" fill="#6ee7b7">500</text><text x="605" y="139" fill="#6ee7b7">890</text></g>
+<g fill="#133c3a" stroke="#34d399" stroke-width="2"><rect x="30" y="164" width="120" height="58" rx="12"/><rect x="382" y="104" width="96" height="58" rx="12"/><rect x="732" y="164" width="110" height="58" rx="12"/></g><g fill="#243249" stroke="#64748b" stroke-width="2"><rect x="280" y="266" width="88" height="44" rx="10"/><rect x="505" y="266" width="94" height="44" rx="10"/></g>
+<g font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#f1f5f9" text-anchor="middle"><text x="90" y="198">Hyderabad</text><text x="430" y="138">Nagpur</text><text x="787" y="198">Delhi</text><text x="324" y="293">Pune</text><text x="552" y="293">Mumbai</text></g>
+<g font-family="Arial,sans-serif" font-size="15"><rect x="30" y="332" width="400" height="34" rx="9" fill="#133c3a"/><text x="45" y="354" fill="#a7f3d0" font-weight="bold">✓ Optimal route: 1,390 km</text><text x="460" y="354" fill="#cbd5e1">Alternative shown: 2,110 km</text></g>
+</svg>
