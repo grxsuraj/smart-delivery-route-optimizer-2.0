@@ -94,3 +94,5 @@ async function loadHistory() {
 loadCities().then(loadHistory).catch(() => {
   document.getElementById('result').textContent = 'Unable to load data. Check the server.';
 });
+
+fetch("/api/mode").then(r => r.json()).then(({demo}) => { if (demo) document.querySelector(".subtitle").textContent = "DEMO MODE • Sample data • Temporary history (no SQL Server)"; }).catch(() => {});

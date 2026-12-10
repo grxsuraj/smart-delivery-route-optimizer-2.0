@@ -27,4 +27,6 @@ async function saveDelivery(source, destination, path, distance) {
 async function getDeliveries() {
   return (await pool.request().query("SELECT TOP 20 id, route_path, distance_km, created_at FROM deliveries ORDER BY id DESC")).recordset;
 }
-module.exports = { connect, getAllCities, getRoutes, saveDelivery, getDeliveries };
+module.exports = process.argv.includes("--demo")
+  ? require("./demoDb")
+  : { connect, getAllCities, getRoutes, saveDelivery, getDeliveries };

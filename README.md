@@ -173,6 +173,10 @@ smart-delivery-route-optimizer-2.0/
 └── package.json           # Dependencies
 ```
 
+## Quick demo (no SQL Server required)
+
+Run `npm install` and `npm run demo` (PowerShell: `npm.cmd run demo`). Open http://localhost:5000. The demo uses the same sample cities and distances in memory; calculated history resets on restart. It does not connect to SQL Server. Use the normal setup below for persistent MSSQL history.
+
 ## Getting started
 
 ### Prerequisites

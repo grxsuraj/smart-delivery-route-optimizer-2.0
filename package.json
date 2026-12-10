@@ -1,1 +1,16 @@
-{"name":"smart-delivery-route-optimizer","version":"3.0.0","private":true,"main":"server.js","scripts":{"start":"node server.js","test":"node --test"},"dependencies":{"express":"^4.21.2","mssql":"^11.0.1","dotenv":"^16.4.7"}}
+{
+  "name": "smart-delivery-route-optimizer",
+  "version": "3.0.0",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "demo": "node server.js --demo"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mssql": "^11.0.1",
+    "dotenv": "^16.4.7"
+  }
+}
